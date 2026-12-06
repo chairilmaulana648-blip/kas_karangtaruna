@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kas Karang Taruna DK Grigak | Transparan &amp; Akuntabel</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Langsung ke konten utama</a>
+
+  <div class="announcement-bar" role="region" aria-label="Informasi sumber data">
+    <span class="announcement-tag">INFO DATA</span>
+    <span id="announcementText">Data iuran, donasi, dan pengeluaran bersumber langsung dari spreadsheet Karang Taruna DK Grigak.</span>
+  </div>
+
+  <header class="site-header" id="mainHeader">
+    <div class="container header-inner">
+      <a href="#recap" class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="5" width="20" height="14" rx="3"/>
+            <path d="M2 10h20"/>
+            <path d="M16 14h2"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-title">KAS KARTAR</span>
+          <span class="brand-sub">DK Grigak</span>
+        </span>
+      </a>
+
+      <nav class="desktop-nav" aria-label="Navigasi utama">
+        <a href="#recap" class="nav-link active-nav" data-target="recap">Rekap Kas</a>
+        <a href="#pemasukan" class="nav-link" data-target="pemasukan">Donatur</a>
+        <a href="#pengeluaran" class="nav-link" data-target="pengeluaran">Pengeluaran</a>
+        <a href="#tunggakan" class="nav-link" data-target="tunggakan">
+          <span>Tunggakan</span>
+          <span class="nav-count" id="badgeTunggakanCount">0</span>
+        </a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" id="themeToggle" class="icon-btn" aria-label="Ganti ke mode gelap" aria-pressed="false" title="Ganti tema">
+          <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+          </svg>
+          <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
+          </svg>
+        </button>
+
+        <button type="button" id="printBtn" class="btn btn-secondary desktop-only">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/>
+            <path d="M6 9V3h12v6"/>
+            <rect x="6" y="14" width="12" height="7" rx="1"/>
+          </svg>
+          <span>Cetak PDF</span>
+        </button>
+
+        <a href="#tunggakan" class="btn btn-primary desktop-only">Cek Tunggakan</a>
+
+        <button type="button" id="mobileMenuBtn" class="mobile-menu-btn" aria-label="Buka menu navigasi" aria-expanded="false" aria-controls="mobileMenu">
+          <svg id="menuOpenIcon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 6h16M4 12h16M4 18h16"/>
+          </svg>
+          <svg id="menuCloseIcon" class="hidden" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 6 6 18M6 6l12 12"/>
+          </svg>
+          <span class="mobile-menu-label">Menu</span>
+        </button>
+      </div>
+    </div>
+
+    <div id="mobileMenu" class="mobile-drawer hidden" aria-label="Menu seluler">
+      <div class="container mobile-drawer-inner">
+        <a href="#recap" class="mobile-nav-link" data-target="recap">
+          <span>Rekap Kas</span>
+        </a>
+        <a href="#pemasukan" class="mobile-nav-link" data-target="pemasukan">
+          <span>Pemasukan Donatur</span>
+        </a>
+        <a href="#pengeluaran" class="mobile-nav-link" data-target="pengeluaran">
+          <span>Pengeluaran Kas</span>
+        </a>
+        <a href="#tunggakan" class="mobile-nav-link" data-target="tunggakan">
+          <span>Tunggakan Kas</span>
+          <span class="mobile-badge"><span id="mobileBadgeTunggakanCount">0</span> belum bayar</span>
+        </a>
+        <div class="mobile-drawer-actions">
+          <button type="button" id="mobilePrintBtn" class="btn btn-secondary">Cetak PDF</button>
+          <a href="#tunggakan" class="btn btn-primary mobile-nav-link" data-target="tunggakan">Cek Tunggakan</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="hero-section" aria-labelledby="hero-title">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <h1 id="hero-title" class="hero-title">
+            Transparansi Kas Pemuda Karang Taruna DK Grigak
+          </h1>
+          <p class="hero-subtitle">
+            Pantau pemasukan iuran anggota, donasi, pengeluaran operasional, serta tunggakan secara terbuka dari spreadsheet resmi pengurus.
+          </p>
+
+          <div class="hero-controls">
+            <div class="period-control">
+              <label for="periodeSelect" class="control-label">Periode Laporan</label>
+              <select id="periodeSelect" class="select-input">
+                <option value="all">Semua Periode</option>
+                <option value="2026" selected>Tahun 2026</option>
+                <option value="2027">Tahun 2027</option>
+              </select>
+            </div>
+
+            <div class="hero-meta-row">
+              <div class="meta-chip">
+                <span class="meta-label">Anggota Terdaftar</span>
+                <strong class="meta-value mono" id="totalAnggotaCount">Memuat...</strong>
+              </div>
+              <div id="dataStatusBadge" data-state="loading" class="meta-chip status-chip">
+                <span class="status-dot" aria-hidden="true"></span>
+                <span class="meta-label">Spreadsheet:</span>
+                <strong class="meta-value" id="dataStatus">Memuat...</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="liquid-backdrop" aria-hidden="true">
+            <div class="liquid-blob liquid-blob-a"></div>
+            <div class="liquid-blob liquid-blob-b"></div>
+          </div>
+
+          <article class="glass-saldo-card" aria-label="Ringkasan saldo kas utama">
+            <div class="glass-card-top">
+              <div>
+                <p class="glass-eyebrow">TotalSaldo Kas</p>
+                <p class="glass-amount mono" id="statSaldo">Memuat...</p>
+              </div>
+              <span class="glass-icon-wrap" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/>
+                  <path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/>
+                </svg>
+              </span>
+            </div>
+
+            <div class="glass-divider"></div>
+
+            <div class="glass-metrics">
+              <div class="glass-metric">
+                <span class="glass-metric-label">Total Pemasukan</span>
+                <strong class="glass-metric-value mono text-income" id="statPemasukan">Memuat...</strong>
+              </div>
+              <div class="glass-metric">
+                <span class="glass-metric-label">Total Pengeluaran</span>
+                <strong class="glass-metric-value mono text-expense" id="statPengeluaran">Memuat...</strong>
+              </div>
+            </div>
+
+            <p class="glass-footnote">
+              Selisih iuran anggota dan donasi dikurangi total pengeluaran pada periode terpilih.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="recap" class="section-block scroll-offset" aria-labelledby="recap-title">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2 id="recap-title" class="section-title">Rincian Arus Kas</h2>
+            <p class="section-desc">Komposisi pemasukan iuran rutin dan donasi dibandingkan catatan pengeluaran.</p>
+          </div>
+          <p id="sheetStatus" data-state="loading" role="status" aria-live="polite" class="status-note">
+            Menghubungkan ke spreadsheet iuran...
+          </p>
+        </div>
+
+        <div class="recap-asymmetric-grid">
+          <article class="surface-card recap-income-card">
+            <div class="card-header">
+              <div>
+                <h3 class="card-title">Sumber Pemasukan</h3>
+                <p class="card-subtitle">Iuran wajib anggota Rp 2.000/bulan dan kontribusi donatur.</p>
+              </div>
+              <span class="tone-tag tone-income">Pemasukan</span>
+            </div>
+
+            <div class="breakdown-list">
+              <div class="breakdown-row">
+                <span class="breakdown-label">Iuran Anggota</span>
+                <strong class="breakdown-value mono" id="incomeIuranBreakdown">Memuat...</strong>
+              </div>
+              <div class="breakdown-row">
+                <span class="breakdown-label">Donasi</span>
+                <strong class="breakdown-value mono" id="incomeDonasiBreakdown">Memuat...</strong>
+              </div>
+            </div>
+          </article>
+
+          <article class="surface-card recap-action-card">
+            <div class="card-header">
+              <div>
+                <h3 class="card-title">Monitoring Tunggakan</h3>
+                <p class="card-subtitle">Akumulasi iuran yang sudah jatuh tempo hingga bulan berjalan.</p>
+              </div>
+              <span class="tone-tag tone-warning">Perlu Perhatian</span>
+            </div>
+
+            <div class="arrears-highlight">
+              <span class="arrears-label">Total Nominal Tertunggak</span>
+              <strong class="arrears-value mono" id="totalNominalTunggakan">Memuat...</strong>
+            </div>
+
+            <div class="card-actions">
+              <a href="#tunggakan" class="btn btn-secondary">Lihat Daftar Anggota</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="pemasukan" class="section-block scroll-offset" aria-labelledby="pemasukan-title">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2 id="pemasukan-title" class="section-title">Pemasukan Donatur</h2>
+            <p id="donationStatus" data-state="loading" role="status" aria-live="polite" class="status-note">
+              Menghubungkan ke CSV pemasukan donatur...
+            </p>
+          </div>
+          <div class="count-pill">
+            <span>Catatan:</span>
+            <strong class="mono" id="totalPemasukanRows">0</strong>
+          </div>
+        </div>
+
+        <div class="table-surface">
+          <div class="table-scroll">
+            <table class="data-table" id="tablePemasukan">
+              <thead>
+                <tr>
+                  <th scope="col" class="col-year">Tahun</th>
+                  <th scope="col" class="col-date">Tanggal</th>
+                  <th scope="col">Nama Donatur</th>
+                  <th scope="col" class="col-amount">Nominal</th>
+                </tr>
+              </thead>
+              <tbody id="tbodyPemasukan"></tbody>
+              <tfoot>
+                <tr>
+                  <td colspan="3" class="tfoot-label">Total Pemasukan Donatur</td>
+                  <td class="tfoot-total mono text-income" id="totalFilteredPemasukan">Memuat...</td>
+                </tr>
+              </tfoot>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="pengeluaran" class="section-block scroll-offset" aria-labelledby="pengeluaran-title">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2 id="pengeluaran-title" class="section-title">Daftar Pengeluaran Kas</h2>
+            <p id="expenseStatus" data-state="loading" role="status" aria-live="polite" class="status-note">
+              Menghubungkan ke CSV pengeluaran...
+            </p>
+          </div>
+          <div class="count-pill">
+            <span>Catatan:</span>
+            <strong class="mono" id="totalPengeluaranRows">0</strong>
+          </div>
+        </div>
+
+        <div class="table-surface">
+          <div class="table-scroll">
+            <table class="data-table" id="tablePengeluaran">
+              <thead>
+                <tr>
+                  <th scope="col" class="col-year">Tahun</th>
+                  <th scope="col" class="col-date">Tanggal</th>
+                  <th scope="col">Keterangan Pengeluaran</th>
+                  <th scope="col" class="col-amount">Nominal</th>
+                </tr>
+              </thead>
+              <tbody id="tbodyPengeluaran"></tbody>
+              <tfoot>
+                <tr>
+                  <td colspan="3" class="tfoot-label">Total Pengeluaran Ditampilkan</td>
+                  <td class="tfoot-total mono text-expense" id="totalFilteredPengeluaran">Memuat...</td>
+                </tr>
+              </tfoot>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="tunggakan" class="section-block scroll-offset" aria-labelledby="tunggakan-title">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2 id="tunggakan-title" class="section-title">Daftar Tunggakan Iuran</h2>
+            <p class="section-desc">Dihitung otomatis dari catatan pembayaran spreadsheet (iuran Rp 2.000 per bulan).</p>
+          </div>
+        </div>
+
+        <div class="table-surface">
+          <div class="filter-toolbar">
+            <div class="search-field">
+              <label for="searchTunggakan" class="sr-only">Cari nama anggota atau bulan tunggakan</label>
+              <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="8"/>
+                <path d="m21 21-4.3-4.3"/>
+              </svg>
+              <input
+                type="text"
+                id="searchTunggakan"
+                placeholder="Cari nama anggota atau bulan..."
+                class="text-input">
+            </div>
+
+            <div class="filter-group">
+              <label for="filterBulanTunggakan" class="filter-label">Durasi</label>
+              <select id="filterBulanTunggakan" class="select-input">
+                <option value="all">Semua Durasi</option>
+                <option value="critical">&gt; 3 Bulan</option>
+                <option value="warning">1 - 3 Bulan</option>
+              </select>
+              <button type="button" id="resetTunggakanBtn" class="btn btn-secondary">Reset</button>
+            </div>
+          </div>
+
+          <div class="table-scroll">
+            <table class="data-table" id="tableTunggakan">
+              <thead>
+                <tr>
+                  <th scope="col" class="col-no">No</th>
+                  <th scope="col">Nama Anggota</th>
+                  <th scope="col">Bulan Tunggakan</th>
+                  <th scope="col" class="col-amount">Total Tunggakan</th>
+                </tr>
+              </thead>
+              <tbody id="tbodyTunggakan"></tbody>
+              <tfoot>
+                <tr>
+                  <td colspan="3" class="tfoot-label">Total Tunggakan Ditampilkan</td>
+                  <td class="tfoot-total mono text-expense" id="totalFilteredTunggakan">Memuat...</td>
+                </tr>
+              </tfoot>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <p class="footer-title">KAS KARTAR DK GRIGAK</p>
+        <p class="footer-desc">
+          Sistem publikasi dan rekapitulasi keuangan kas pemuda Karang Taruna DK Grigak yang terbuka dan dapat diakses bersama oleh pengurus dan warga.
+        </p>
+        <p class="footer-meta">Sumber data: Spreadsheet publik baca-saja • Sekretariat: Dukuh Grigak</p>
+      </div>
+
+      <div class="footer-links-group">
+        <h3 class="footer-heading">Bagian Halaman</h3>
+        <ul class="footer-links">
+          <li><a href="#recap">Rekap Kas</a></li>
+          <li><a href="#pemasukan">Pemasukan Donatur</a></li>
+          <li><a href="#pengeluaran">Pengeluaran Kas</a></li>
+          <li><a href="#tunggakan">Daftar Tunggakan</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <p>&copy; 2026 Karang Taruna DK Grigak.</p>
+      <p>Developer by _ril.</p>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
